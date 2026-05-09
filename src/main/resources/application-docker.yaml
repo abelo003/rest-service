@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    # Usa el nombre del contenedor de la base de datos como el host,
+    # no 'localhost'.
+    url: jdbc:postgresql://my-postgres-db:5432/postgres
