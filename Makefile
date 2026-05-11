@@ -5,6 +5,7 @@
 # Nombre de la imagen y contenedor para tu aplicación
 APP_IMAGE_NAME = rest-service-app
 APP_CONTAINER_NAME = rest-service-container
+KAFKA_CONTAINER_NAME = kafka
 
 # Nombre del contenedor y contraseña para la base de datos PostgreSQL
 DB_CONTAINER_NAME = my-postgres-db
@@ -56,6 +57,8 @@ logs-app:
 	@echo "--> Mostrando logs de la aplicación..."
 	docker logs -f $(APP_CONTAINER_NAME)
 
+bash-kafka:
+	docker exec -it $(KAFKA_CONTAINER_NAME) bash
 
 # =============================================================================
 # Comandos para la Base de Datos (PostgreSQL)
