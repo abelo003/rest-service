@@ -1,4 +1,4 @@
-name: "rest-application"
+version: '3.8'
 
 services:
   postgres:
@@ -52,8 +52,6 @@ services:
       - "8080:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/my-app-db
-      - SPRING_DATASOURCE_USERNAME=postgres
-      - SPRING_DATASOURCE_PASSWORD=mysecretpassword
       - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:29092
     networks:
       - rest-service-net

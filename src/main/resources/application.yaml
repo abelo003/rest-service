@@ -1,18 +1,19 @@
 spring:
   application:
     name: rest-service
-
   datasource:
-    url: jdbc:postgresql://localhost:5432/postgres
+    url: jdbc:postgresql://localhost:5432/my-app-db
     username: postgres
-    password: mysecretpassword # Usa la misma contraseña que definiste en el Makefile o comando de Docker
+    password: mysecretpassword
   jpa:
     hibernate:
-      ddl-auto: update # 'update' actualiza el esquema de la BD al iniciar. Ideal para desarrollo.
-    show-sql: true # Muestra las consultas SQL en la consola.
+      ddl-auto: update
+    show-sql: true
     properties:
       hibernate:
-        format_sql: true # Formatea el SQL mostrado para que sea más legible.
+        format_sql: true
+  kafka:
+    bootstrap-servers: localhost:9092
 
 app:
   jwt:
