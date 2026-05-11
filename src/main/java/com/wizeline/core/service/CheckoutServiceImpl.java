@@ -100,4 +100,12 @@ public class CheckoutServiceImpl implements CheckoutService {
 
         return orderMapper.toDto(savedOrder);
     }
+
+    @Override
+    public OrderDto getPurchaseContractId(Long orderId) {
+        OrderEntity order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new RuntimeException("Order not found"));
+        return orderMapper.toDto(order);
+    }
+
 }

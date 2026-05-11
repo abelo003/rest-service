@@ -22,4 +22,17 @@ public class CartEntity {
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CartItemEntity> items = new ArrayList<>();
 
+    public void addItem(CartItemEntity item) {
+        items.add(item);
+        item.setCart(this);
+    }
+
+    public void updateItemQuantity(Long itemId, int additionalQuantity) {
+        items.stream()
+                .filter(ci -> ci.getItem().getId().equals(itemId))
+                .findFirst()
+                .ifPresent(ci ->
+                        ci.setQuantity(ci.getQuantity() + additionalQuantity));
+    }
+
 }

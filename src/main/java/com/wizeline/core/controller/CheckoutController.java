@@ -21,4 +21,10 @@ public class CheckoutController {
         OrderDto order = checkoutService.performCheckout(checkoutRequest);
         return ResponseEntity.ok(order);
     }
+
+    @GetMapping("{pcid}")
+    public ResponseEntity<OrderDto> getPCID(@PathVariable Long pcid) {
+        OrderDto order = checkoutService.getPurchaseContractId(pcid);
+        return ResponseEntity.ok(order);
+    }
 }

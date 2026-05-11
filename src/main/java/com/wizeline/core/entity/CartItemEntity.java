@@ -9,7 +9,12 @@ import lombok.Data;
 public class CartItemEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE) // ← cambia a SEQUENCE
+    @SequenceGenerator(
+            name = "cart_item_seq",
+            sequenceName = "cart_item_sequence",
+            allocationSize = 50  // pre-aloca 50 IDs — reduce queries al sequence
+    )
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)

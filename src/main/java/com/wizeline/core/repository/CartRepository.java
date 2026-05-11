@@ -17,7 +17,15 @@ public interface CartRepository extends JpaRepository<CartEntity, Long> {
 
     Optional<CartEntity> findByUserProfileEntity(UserProfileEntity user);
 
-    @Query("SELECT c FROM CartEntity c LEFT JOIN FETCH c.items i LEFT JOIN FETCH i.item WHERE c.id = :cartId")
+    @Query("""
+        SELECT c 
+        FROM CartEntity c 
+            LEFT JOIN FETCH c.items i 
+            LEFT JOIN FETCH i.item 
+        WHERE c.id = :cartId
+    """)
     Optional<CartEntity> findCartWithItems(@Param("cartId") Long cartId);
+
+
 
 }

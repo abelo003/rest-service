@@ -13,11 +13,19 @@ spring:
       hibernate:
         format_sql: false
         jdbc:
-          batch_size: 20
+          batch_size: 50
         order_inserts: true
         order_updates: true
+        generate_statistics: true   # ← activa estadísticas de Hibernate
   kafka:
     bootstrap-servers: localhost:9092
+
+logging:
+  level:
+    # Log de estadísticas de Hibernate — muestra batch real
+    org.hibernate.stat: DEBUG
+    # Log del driver JDBC — muestra round-trips reales
+    org.hibernate.engine.jdbc.batch: DEBUG
 
 app:
   jwt:
