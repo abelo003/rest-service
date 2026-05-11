@@ -43,6 +43,7 @@ El proyecto sigue un conjunto de principios de diseño modernos para asegurar qu
 - JDK 21 o superior
 - Apache Maven
 - Docker y Docker Compose
+- Postman (o una herramienta similar para probar APIs)
 
 ### Ejecución con Docker (Recomendado)
 
@@ -71,6 +72,16 @@ Si prefieres no usar Docker para la aplicación, puedes ejecutarla localmente.
     docker compose up -d postgres kafka zookeeper
     ```
 2.  **Ejecutar la Aplicación**: Abre el proyecto en tu IDE (como IntelliJ IDEA) y ejecuta la clase principal `RestServiceApplication`. El perfil `local` de Spring se activará por defecto, conectándose a `localhost:5432` y `localhost:9092`.
+
+## 🧪 Probando la API con Postman
+
+Este proyecto incluye una colección de Postman para facilitar las pruebas de todos los endpoints.
+
+1.  **Abrir Postman**.
+2.  Ir a **File > Import...**.
+3.  Selecciona el archivo de la colección ubicado en la carpeta `postman/` de este proyecto:
+    `postman/rest-service-api.postman_collection.json`
+4.  Una vez importada, tendrás una nueva colección llamada "REST Service API" con todas las peticiones listas para usar.
 
 ## 🧰 Comandos Útiles del Makefile
 
